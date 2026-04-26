@@ -12,6 +12,7 @@
 
     <frontend-maven-plugin.version>2.0.0</frontend-maven-plugin.version>
     <frontend-node.version>v23.11.0</frontend-node.version>
+    <maven-angular-target.version>13.3.0</maven-angular-target.version>
     <maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
     <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
     <maven-dependency-plugin.version>3.10.0</maven-dependency-plugin.version>  <!-- Check version -->
@@ -86,8 +87,10 @@
               <generatorName>typescript-angular</generatorName>
               <generateApiDocumentation>false</generateApiDocumentation>
               <generateModels>true</generateModels>
-              <output>src/openapi</output>
+              <output>target/generated-sources/openapi</output>
               <configOptions>
+                <!-- Specify the target Angular version here -->
+                <ngVersion>${maven-angular-target.version}</ngVersion>
                 <delegatePattern>true</delegatePattern>
                 <sourceFolder>src/gen/ts</sourceFolder>
                 <serializableModel>true</serializableModel>
