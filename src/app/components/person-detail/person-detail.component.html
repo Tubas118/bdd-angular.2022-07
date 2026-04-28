@@ -1,1 +1,27 @@
-<div>Placeholder</div>
+<form [formGroup]="fg" (ngSubmit)="onSubmit()">
+  You can search for the following person ids:
+  <ul>
+    <li>mock-jdoe-1</li>
+    <li>mock-jdoe-2</li>
+    <li>mock-cken-1</li>
+  </ul>
+  <input formControlName="searchCriteria" test-id="searchCriteriaElem">
+  <button type="submit" i18n="@@searchButton" test-id="searchButtonElem">Search</button>
+</form>
+
+<div *ngIf="responseReceived">
+  <div *ngIf="person; else notFound" test-id="personDetailsElim">
+    <div>
+      <label i18n="@@firstnameLabel">First name</label>:
+      <span test-id="firstnameElem">{{ person.firstname }}</span>
+    </div>
+    <div>
+      <label i18n="@@lastnameLabel">Last name</label>:
+      <span test-id="lastnameElem">{{ person.lastname }}</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <span test-id="personNotFoundMessageElem" i18n="@@personNotFound">No person record(s) found.</span>
+</ng-template>
