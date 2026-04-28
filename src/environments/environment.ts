@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  apiBasePath: 'http://localhost:8080/tdd-examples'
 };
 
 /*
