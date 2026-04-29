@@ -1,0 +1,3 @@
+    <ul *ngFor="let person of personMatches">
+      <li><a (click)=onMatchPerson(person)>{{ person.lastname }}, {{ person.firstname }}</a></li>
+    </ul>

@@ -10,6 +10,10 @@
 </form>
 
 <div *ngIf="responseReceived">
+  <div *ngIf="multiplePersonMatchesExist">
+    <app-person-selector [personMatches]="personMatches" (personSelectedEvent)="onPersonSelected($event)"></app-person-selector>
+  </div>
+
   <div *ngIf="person; else notFound" test-id="personDetailsElim">
     <div>
       <label i18n="@@firstnameLabel">First name</label>:
@@ -23,5 +27,7 @@
 </div>
 
 <ng-template #notFound>
-  <span test-id="personNotFoundMessageElem" i18n="@@personNotFound">No person record(s) found.</span>
+  <div *ngIf="!multiplePersonMatchesExist">
+    <span test-id="personNotFoundMessageElem" i18n="@@personNotFound">No person record(s) found.</span>
+  </div>
 </ng-template>

@@ -7,11 +7,13 @@ import { AppComponent } from './app.component';
 import { PersonDetailComponent } from './components/person-detail/person-detail.component';
 import { BASE_PATH } from 'target/generated-sources/openapi';
 import { environment } from 'src/environments/environment';
+import { PersonSelectorComponent } from './components/person-selector/person-selector.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    PersonDetailComponent
+    PersonDetailComponent,
+    PersonSelectorComponent
   ],
   imports: [
     BrowserModule,
